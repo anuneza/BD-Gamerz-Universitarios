@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAMERZ UNIVERSITARIOS - La página oficial</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:0;padding:8px;background:#000018 url(/static/img/stars.gif);color:#fff;font:16px "Times New Roman","Liberation Serif",serif}
+a{color:#0ff}a:visited{color:#f0f}a:hover{color:#ff0}
+img{border:0;vertical-align:middle}
+h2,h3,p{margin:0 0 8px}
+#site{width:980px;margin:0 auto;border-collapse:collapse;table-layout:fixed}
+#site>tbody>tr>td{vertical-align:top;padding:4px}
+.side{width:156px}
+.box{width:100%;border:2px outset #c0c0c0;background:#000050;border-collapse:collapse;margin-bottom:8px}
+.box th{background:#000080;color:#fff;border-bottom:2px groove #c0c0c0;font:bold 11px Verdana,"DejaVu Sans",sans-serif;padding:3px}
+.box td{padding:4px;text-align:center}
+#nav a{display:block;line-height:0;margin-bottom:2px}
+.main{background:#000030;border:3px ridge #c0c0c0}
+#winTitle{text-align:center;min-height:52px;margin:4px 0 8px}
+#winTitle img{max-width:100%}
+#view{text-align:center;padding:0 4px}
+marquee{background:#000;color:#0f0;border:2px inset #c0c0c0;font:bold 15px "Courier New","Liberation Mono",monospace;padding:2px 0}
+input,select,button{font:12px Verdana,"DejaVu Sans",sans-serif;border-radius:0;box-sizing:border-box;margin:0}
+input,select{-webkit-appearance:none;appearance:none;background:#fff;color:#000;border:2px inset #d4d0c8;padding:2px;height:23px}
+input{width:170px}
+select{min-width:170px;max-width:100%;padding-right:20px;background:#fff url(/static/img/sel.gif) no-repeat right center}
+button{-webkit-appearance:none;appearance:none;background:#c0c0c0;color:#000;border:2px outset #fff;padding:2px 12px;cursor:pointer}
+button:active{border-style:inset}
+:focus-visible{outline:2px dotted #ff0;outline-offset:1px}
+.form{margin:0 auto 10px;border-collapse:separate;border-spacing:3px;text-align:left}
+.form th{text-align:right;font:bold 11px Verdana,"DejaVu Sans",sans-serif;color:#0ff;white-space:nowrap}
+.form .go{text-align:center}
+.login input{width:132px}
+.login label{display:block;text-align:left;font:bold 10px Verdana,"DejaVu Sans",sans-serif;color:#0ff}
+.scroll{overflow:auto;max-height:520px;margin-bottom:8px}
+.data{margin:0 auto;border:3px outset #c0c0c0;background:#808080;border-spacing:1px;font-size:14px;text-align:left}
+.data th{position:sticky;top:0;background:#800080;color:#ff0;font:bold 10px Verdana,"DejaVu Sans",sans-serif;padding:3px 5px;text-transform:capitalize}
+.data td{background:#000;padding:2px 6px}
+.data tr:nth-child(odd) td{background:#000068}
+.match{width:215px;margin:0 auto 10px;border:2px outset #0ff;background:#000;border-spacing:0;font:13px "Courier New","Liberation Mono",monospace;color:#0f0;text-align:left}
+.match th{background:#008080;color:#fff;font:bold 10px Verdana,"DejaVu Sans",sans-serif;padding:2px}
+.match td{padding:2px 5px}
+.match .win td{color:#ff0;font-weight:bold}
+.bracket{margin:0 auto}
+.yellow{color:#ff0;font-weight:bold}
+.red{color:#ff6060;font-weight:bold}
+#status{margin:10px 0 0;border:2px inset #c0c0c0;background:#000;color:#0f0;font:13px "Courier New","Liberation Mono",monospace;padding:2px 6px;text-align:left}
+#status.bad{color:#ff6060}
+.top{text-align:left;margin:0;padding-left:22px;font-size:14px}
+.top small{display:block;color:#0ff}
+#result{font:bold 36px "Courier New","Liberation Mono",monospace;color:#0f0}
+.bar{height:8px;background:url(/static/img/rainbow.gif);margin:6px 0}
+.fire{height:48px;background:url(/static/img/fire.gif) repeat-x}
+.foot{text-align:center;font-size:14px}
+.foot img{margin:2px}
+.center{text-align:center}
+#curtain{position:fixed;top:0;left:0;right:0;bottom:0;z-index:10;overflow:hidden}
+#curtain[hidden]{display:none}
+.drape{position:absolute;top:0;bottom:0;width:50.5%;background:url(/static/img/fringe.png) repeat-x bottom,url(/static/img/curtain.png) repeat;transition:transform 2s steps(16)}
+.drape.l{left:0}.drape.r{right:0}
+.sign{position:absolute;left:0;right:0;top:32%;text-align:center}
+.sign img{max-width:96%;height:auto}
+.sign button{font:bold 20px Verdana,"DejaVu Sans",sans-serif;background:#ffd21f;border:5px outset #ffe98a;padding:8px 34px;margin-top:16px}
+#curtain.open{pointer-events:none}
+#curtain.open .l{transform:translateX(-102%)}
+#curtain.open .r{transform:translateX(102%)}
+#curtain.open .sign{visibility:hidden}
+@media (max-width:999px){
+  #site,#site>tbody,#site>tbody>tr,#site>tbody>tr>td{display:block;width:auto}
+  #site{max-width:640px}
+  #site>tbody>tr{display:flex;flex-direction:column}
+  #site>tbody>tr>td.main{order:-1}
+  #nav{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+  #logo{max-width:100%;height:auto}
+  .globe{display:none}
+}
+</style>
+</head>
+<body>
+<div id="curtain">
+  <div class="drape l"></div><div class="drape r"></div>
+  <div class="sign"><img src="/static/img/t-telon.gif" alt="La Página de los Gamerz"><br><button type="button" id="enter">ENTRAR</button></div>
+</div>
+
+<table id="site">
+<colgroup><col style="width:164px"><col><col style="width:164px"></colgroup>
+<tbody>
+<tr><td colspan="3" class="center">
+  <img class="globe" src="/static/img/globe.gif" alt="">
+  <img id="logo" src="/static/img/logo.gif" alt="Gamerz Universitarios" width="640" height="150">
+  <img class="globe" src="/static/img/globe.gif" alt="">
+  <p><img src="/static/img/new.gif" alt=""> Bienvenido a la <b>página oficial</b> de los torneos universitarios de Colombia en la World Wide Web <img src="/static/img/new.gif" alt=""></p>
+  <div class="fire"></div>
+  <marquee id="ticker" scrollamount="4">Conectando...</marquee>
+</td></tr>
+<tr>
+<td class="side">
+  <table class="box"><tr><th>NAVEGACIÓN</th></tr><tr><td id="nav"></td></tr></table>
+  <table class="box"><tr><th>SOLO MIEMBROS</th></tr><tr><td>
+    <form id="login" class="login">
+      <label>Usuario<input name="user" autocomplete="username" required></label>
+      <label>Clave<input name="password" type="password" autocomplete="current-password" required></label>
+      <p style="margin:6px 0 0"><button>Entrar</button> <button type="button" id="logout">Salir</button></p>
+    </form>
+    <p id="who" style="margin:6px 0 0;font-size:13px"></p>
+  </td></tr></table>
+</td>
+<td class="main">
+  <h2 id="winTitle"></h2>
+  <div id="view"></div>
+  <div id="status" role="status">Listo.</div>
+  <p class="center" style="margin-top:10px"><img src="https://raw.githubusercontent.com/franciscominen/homers-web-page/f93783bff49368d6bffda05b2830d012c942dafb/assets/toaster.gif" alt=""> <img src="/static/img/construction.gif" alt="Sitio en construcción"> <img src="https://raw.githubusercontent.com/franciscominen/homers-web-page/f93783bff49368d6bffda05b2830d012c942dafb/assets/toaster.gif" alt=""></p>
+</td>
+<td class="side">
+  <table class="box"><tr><th>TOP 5 KDA</th></tr><tr><td id="top5">Cargando...</td></tr></table>
+  <table class="box"><tr><th>A BAILAR</th></tr><tr><td><img src="https://raw.githubusercontent.com/franciscominen/homers-web-page/f93783bff49368d6bffda05b2830d012c942dafb/assets/jesus.gif" alt="Jesús bailando" width="104" height="192"></td></tr></table>
+  <table class="box"><tr><th>CONTADOR</th></tr><tr><td><img src="https://raw.githubusercontent.com/franciscominen/homers-web-page/f93783bff49368d6bffda05b2830d012c942dafb/assets/reloj.gif" alt=""> <img src="https://raw.githubusercontent.com/franciscominen/homers-web-page/f93783bff49368d6bffda05b2830d012c942dafb/assets/ring.gif" alt=""><br>Eres el visitante<br><span id="counter"></span></td></tr></table>
+</td>
+</tr>
+<tr><td colspan="3" class="foot">
+  <div class="bar"></div>
+  <p><img src="https://raw.githubusercontent.com/franciscominen/homers-web-page/f93783bff49368d6bffda05b2830d012c942dafb/assets/worm.gif" alt=""> <button type="button" id="music" aria-pressed="false">Poner música</button> <img src="https://raw.githubusercontent.com/franciscominen/homers-web-page/f93783bff49368d6bffda05b2830d012c942dafb/assets/worm.gif" alt=""></p>
+  <audio id="audio" src="https://raw.githubusercontent.com/franciscominen/homers-web-page/f93783bff49368d6bffda05b2830d012c942dafb/assets/backsound.mp3" loop preload="none"></audio>
+  <img src="/static/img/btn-800.gif" alt="Se ve mejor en 1024 por 768"> <img src="/static/img/btn-sql.gif" alt="Hecho con puro SQL">
+  <p>Webmasters: Daniel Esteban Bejarano Romero, Alejandro Isaac Núñez Ayala y Juan José Medina González</p>
+</td></tr>
+</tbody>
+</table>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img = n => "/static/img/" + n;
+let auth = null, role = "rol_consulta", current = "inicio";
+
+async function api(path, method = "GET", body) {
+  const headers = {};
+  if (auth) headers.Authorization = "Basic " + auth;
+  if (body) headers["Content-Type"] = "application/json";
+  const res = await fetch("/api" + path, {method, headers, body: body && JSON.stringify(body)});
+  const data = await res.json();
+  if (!res.ok) {
+    const error = new Error(Array.isArray(data.detail) ? data.detail.map(d => d.loc.at(-1) + ": " + d.msg).join("; ") : data.detail);
+    error.status = res.status;
+    throw error;
+  }
+  return data;
+}
+function say(msg, bad) {
+  $("#status").textContent = (bad ? "ERROR: " : "OK: ") + msg;
+  $("#status").className = bad ? "bad" : "";
+}
+const membersOnly = () => '<p class="red">Solo para miembros. Entra con tu usuario y clave.</p>';
+function table(rows, cols) {
+  if (!rows.length) return "<p>No hay datos todavía.</p>";
+  cols = cols || Object.keys(rows[0]);
+  return `<div class="scroll"><table class="data"><tr>${cols.map(c => `<th>${esc(c.replaceAll("_", " "))}</th>`).join("")}</tr>` +
+    rows.map(r => `<tr>${cols.map(c => `<td>${esc(r[c])}</td>`).join("")}</tr>`).join("") + "</table></div>";
+}
+const field = (name, label, type = "text", value = "", required = true) =>
+  [label, `<input name="${name}" type="${type}" value="${value}"${required ? " required" : ""}>`];
+const select = (name, label, options) =>
+  [label, `<select name="${name}">${options.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("")}</select>`];
+const form = (id, fields, buttons) => `<form id="${id}"><table class="form">${fields.map(([l, c]) => `<tr><th><label>${l}</label></th><td>${c}</td></tr>`).join("")}<tr><td colspan="2" class="go">${buttons}</td></tr></table></form>`;
+const teams = async () => (await api("/equipos")).map(e => [e.equipo_id, `${e.equipo_id}. ${e.nombre}`]);
+const cups = async () => (await api("/torneos")).reverse().map(t => [t.torneo_id, t.nombre]);
+
+function onSubmit(id, handler) {
+  $(id).onsubmit = async ev => {
+    ev.preventDefault();
+    try { await handler(Object.fromEntries(new FormData(ev.target)), ev.submitter); }
+    catch (e) { say(e.message, true); }
+  };
+}
+async function byCup(render) {
+  $("#view").innerHTML = form("f", [select("torneo_id", "Torneo", await cups())], "<button>Ver</button>") + '<div id="out"></div>';
+  onSubmit("#f", async d => { $("#out").innerHTML = await render(d.torneo_id); say("Datos cargados."); });
+  $("#f").elements.torneo_id.value = 1;
+  $("#f").requestSubmit();
+}
+
+const recordNames = {C1: "La Nacional en la arena", C2: "La plantilla del equipo 1", C3: "Campeones de la historia",
+  C4: "Lo que recaudó cada torneo", C5: "Universidades más ganadoras", C6: "Los 10 con más kills",
+  C7: "Partidas sin una sola muerte", C8: "Todavía buscan su primer MVP", C9: "Juegos de escuadra (5 o más)",
+  C10: "Los premios más gordos"};
+const tableNames = [["videojuego", "Videojuegos"], ["torneo", "Torneos"], ["equipo", "Equipos"], ["jugador", "Jugadores"],
+  ["equipo_jugador", "Plantillas"], ["inscripcion", "Inscripciones"], ["partida", "Partidas"], ["estadistica_partida", "Estadísticas"]];
+
+const pages = {
+  inicio: async () => {
+    const [matches, tournaments, clubs] = await Promise.all([api("/vistas/cuadro"), api("/torneos"), api("/equipos")]);
+    const champs = matches.filter(m => m.fase === "Final" && m.estado === "FINALIZADA")
+      .map(m => ({juego: m.videojuego, campeón: m.ganador, torneo: m.torneo}));
+    $("#ticker").textContent = "*** CAMPEONES *** " + champs.map(c => `${c.campeón} (${c.juego})`).join(" *** ");
+    const open = tournaments.filter(t => t.estado === "PROGRAMADO" || t.estado === "EN_CURSO");
+    $("#view").innerHTML = `<p>${tournaments.length} torneos, ${clubs.length} equipos y mucha gloria en juego.</p>` +
+      (open.length ? `<p><img src="${img("new.gif")}" alt="Nuevo"> Inscripciones abiertas: <span class="yellow">${open.map(t => esc(t.nombre)).join(", ")}</span></p>` : "") +
+      `<p class="yellow"><img src="${img("trophy.gif")}" alt=""> SALÓN DE LA FAMA <img src="${img("trophy.gif")}" alt=""></p>` + table(champs);
+  },
+  llaves: () => byCup(async id => {
+    const rows = await api("/vistas/cuadro?torneo_id=" + id);
+    if (!rows.length) return "<p>Este torneo aún no tiene partidas.</p>";
+    const box = m => `<table class="match"><tr><th colspan="2">${esc(m.fase)} - ${esc(m.fecha_hora.slice(0, 10))}</th></tr>` +
+      [["equipo_local", "puntaje_local"], ["equipo_visitante", "puntaje_visitante"]].map(([n, p]) =>
+        `<tr class="${m[n] === m.ganador ? "win" : ""}"><td>${esc(m[n])}</td><td align="right">${m[p]}</td></tr>`).join("") + "</table>";
+    const semis = rows.filter(r => r.fase !== "Final"), final = rows.filter(r => r.fase === "Final");
+    const champ = final.length && final[0].ganador ? `<p class="yellow"><img src="${img("trophy.gif")}" alt="Campeón"><br>${esc(final[0].ganador)}</p>` : "";
+    return `<table class="bracket"><tr><td>${semis.map(box).join("")}</td>` +
+      (final.length ? `<td><img src="${img("arrow.gif")}" alt=""></td><td>${final.map(box).join("")}${champ}</td>` : "") + "</tr></table>";
+  }),
+  posiciones: () => byCup(async id => table(await api("/vistas/posiciones?torneo_id=" + id),
+    ["equipo", "universidad", "puntos_acumulados", "partidas_jugadas", "victorias", "derrotas", "estado_pago"])),
+  ranking: async () => {
+    $("#view").innerHTML = table(await api("/vistas/ranking?limite=25"),
+      ["nickname", "equipo", "videojuego", "edad", "total_kills", "total_deaths", "total_assists", "kda_global", "premios_mvp"]);
+  },
+  equipos: async () => {
+    const rows = await api("/equipos");
+    let editor = "";
+    if (role === "rol_admin") {
+      const games = (await api("/videojuegos")).map(g => [g.juego_id, g.nombre]);
+      editor = form("f", [field("equipo_id", "ID (editar o borrar)", "number", "", false), select("juego_id", "Juego", games),
+        field("nombre", "Nombre"), field("tag", "Tag"), field("fecha_fundacion", "Fundación", "date"), field("universidad", "Universidad")],
+        '<button value="save">Guardar</button> <button value="del" formnovalidate>Borrar ID</button>');
+    }
+    $("#view").innerHTML = editor + table(rows);
+    if (editor) onSubmit("#f", async (d, button) => {
+      const id = d.equipo_id; delete d.equipo_id;
+      if (button.value === "del") await api("/equipos/" + id, "DELETE");
+      else await api("/equipos" + (id ? "/" + id : ""), id ? "PUT" : "POST", d);
+      await go("equipos"); say("Hecho.");
+    });
+  },
+  records: async () => {
+    const list = await api("/consultas");
+    $("#view").innerHTML = form("f", [select("id", "Récord", list.map(q => [q.id, recordNames[q.id] || q.titulo]))], "<button>Ver</button>") + '<div id="out"></div>';
+    onSubmit("#f", async d => {
+      $("#out").innerHTML = "";
+      try { $("#out").innerHTML = table(await api("/consultas/" + d.id)); say("Datos cargados."); }
+      catch (e) { if (e.status !== 403) throw e; $("#out").innerHTML = membersOnly(); say(e.message, true); }
+    });
+    $("#f").requestSubmit();
+  },
+  archivo: async () => {
+    $("#view").innerHTML = form("f", [select("tabla", "Carpeta", tableNames)], "<button>Abrir</button>") + '<div id="out"></div>';
+    onSubmit("#f", async d => {
+      $("#out").innerHTML = "";
+      try {
+        const rows = await api("/tablas/" + d.tabla);
+        $("#out").innerHTML = `<p>${rows.length} registros</p>` + table(rows);
+        say("Datos cargados.");
+      } catch (e) { if (e.status !== 403) throw e; $("#out").innerHTML = membersOnly(); say(e.message, true); }
+    });
+    $("#f").requestSubmit();
+  },
+  kda: async () => {
+    $("#view").innerHTML = form("f", [field("kills", "Kills", "number", 10), field("deaths", "Deaths", "number", 0),
+      field("assists", "Assists", "number", 5)], "<button>Calcular</button>") + '<p id="result"></p>';
+    onSubmit("#f", async d => {
+      const r = await api("/funciones/kda?" + new URLSearchParams(d));
+      $("#result").textContent = "KDA " + r.kda + (d.deaths == 0 ? " - PERFECTA!" : "");
+      say("Calculado.");
+    });
+  },
+  jugadores: async () => {
+    const rows = await api("/jugadores");
+    $("#view").innerHTML = "<p class=yellow>Nuevo jugador</p>" +
+      form("f", [field("nickname", "Nickname"), field("nombre_real", "Nombre"), field("correo", "Correo", "email"),
+        field("fecha_nacimiento", "Nacimiento", "date")], "<button>Crear</button>") +
+      "<p class=yellow>Fichar en un equipo</p>" +
+      form("g", [select("equipo_id", "Equipo", await teams()), field("jugador_id", "ID del jugador", "number"),
+        field("rol_juego", "Rol"), field("fecha_ingreso", "Ingreso", "date")], "<button>Fichar</button>") + table(rows);
+    onSubmit("#f", async d => { const p = await api("/jugadores", "POST", d); await go("jugadores"); say("Creado con ID " + p.jugador_id); });
+    onSubmit("#g", async d => { await api("/plantillas", "POST", d); say("Jugador fichado."); });
+  },
+  inscribir: async () => {
+    $("#view").innerHTML = "<p>Anota a tu equipo en el torneo.</p>" +
+      form("f", [select("torneo_id", "Torneo", await cups()), select("equipo_id", "Equipo", await teams()),
+        field("monto_pagado", "Monto", "number", "150000"),
+        select("estado_pago", "Pago", ["PAGADO", "EXENTO", "PENDIENTE"].map(x => [x, x]))], "<button>Inscribir</button>");
+    onSubmit("#f", async d => say((await api("/inscripciones", "POST", d)).mensaje));
+  },
+  programar: async () => {
+    const list = await teams();
+    $("#view").innerHTML = form("f", [select("torneo_id", "Torneo", await cups()), select("equipo_local_id", "Local", list),
+      select("equipo_visitante_id", "Visitante", list), field("fecha_hora", "Fecha y hora", "datetime-local", "2027-03-10T18:00"),
+      select("fase", "Fase", ["Semifinal 1", "Semifinal 2", "Final"].map(x => [x, x]))], "<button>Programar</button>");
+    onSubmit("#f", async d => say((await api("/partidas", "POST", d)).mensaje));
+  },
+  resultado: async () => {
+    const open = (await api("/vistas/cuadro")).filter(p => p.estado !== "FINALIZADA" && p.estado !== "CANCELADA");
+    if (!open.length) { $("#view").innerHTML = "<p>No hay partidas pendientes. Programa una primero.</p>"; return; }
+    const players = await api("/vistas/ranking?limite=200");
+    $("#view").innerHTML = form("f", [select("id", "Partida", open.map(p => [p.partida_id, `${p.fase}: ${p.equipo_local} vs ${p.equipo_visitante}`])),
+      field("puntaje_local", "Puntos local", "number"), field("puntaje_visitante", "Puntos visitante", "number"),
+      select("mvp_jugador_id", "MVP", []), field("mvp_kills", "Kills", "number"), field("mvp_deaths", "Deaths", "number"),
+      field("mvp_assists", "Assists", "number")], "<button>Finalizar</button>");
+    const f = $("#f");
+    const fillMvp = () => {
+      const match = open.find(p => p.partida_id == f.elements.id.value);
+      f.elements.mvp_jugador_id.innerHTML = players.filter(j => j.equipo === match.equipo_local || j.equipo === match.equipo_visitante)
+        .map(j => `<option value="${j.jugador_id}">${esc(j.nickname)} (${esc(j.equipo)})</option>`).join("");
+    };
+    f.elements.id.onchange = fillMvp;
+    fillMvp();
+    onSubmit("#f", async d => { const id = d.id; delete d.id; const r = await api(`/partidas/${id}/resultado`, "POST", d); await go("resultado"); say(r.mensaje); refreshTop(); });
+  },
+};
+
+const titles = {inicio: "Bienvenidos", llaves: "Las Llaves", posiciones: "Tabla de Posiciones", ranking: "Los Mejores",
+  equipos: "Los Equipos", records: "Récords", archivo: "El Archivo", kda: "Calcula tu KDA", jugadores: "Fichajes",
+  inscribir: "Inscripciones", programar: "Programar Partida", resultado: "Resultados"};
+const publicPages = ["inicio", "llaves", "posiciones", "ranking", "equipos", "records", "archivo", "kda"];
+const memberPages = {rol_capitan: ["jugadores", "inscribir"], rol_organizador: ["inscribir", "programar", "resultado"],
+  rol_admin: ["jugadores", "inscribir", "programar", "resultado"]};
+
+function drawNav() {
+  $("#nav").innerHTML = publicPages.concat(memberPages[role] || []).map(k =>
+    `<a href="#${k}" data-k="${k}"><img src="${img(`nav-${k}-${k === current ? "on" : "off"}.gif`)}" width="146" height="28" alt="${titles[k]}"></a>`).join("");
+  for (const a of $("#nav").children) {
+    const k = a.dataset.k, pic = a.firstChild;
+    a.onmouseover = a.onfocus = () => pic.src = img(`nav-${k}-on.gif`);
+    a.onmouseout = a.onblur = () => pic.src = img(`nav-${k}-${k === current ? "on" : "off"}.gif`);
+    a.onclick = ev => { ev.preventDefault(); go(k); };
+  }
+}
+async function go(key) {
+  current = key;
+  drawNav();
+  $("#winTitle").innerHTML = `<img src="${img(`t-${key}.gif`)}" alt="${titles[key]}">`;
+  $("#view").innerHTML = "<p>Cargando...</p>";
+  $("#status").textContent = "Listo.";
+  $("#status").className = "";
+  try { await pages[key](); }
+  catch (e) { $("#view").innerHTML = e.status === 403 ? membersOnly() : ""; say(e.message, true); }
+}
+
+async function refreshTop() {
+  const rows = await api("/vistas/ranking?limite=5");
+  $("#top5").innerHTML = `<ol class="top">${rows.map(j => `<li><b>${esc(j.nickname)}</b><small>KDA ${j.kda_global}</small></li>`).join("")}</ol>`;
+}
+async function whoAmI() {
+  const me = await api("/yo");
+  role = me.rol;
+  $("#who").textContent = auth ? `Hola, ${me.usuario}` : "Navegas como visitante";
+}
+$("#login").onsubmit = async ev => {
+  ev.preventDefault();
+  const {user, password} = Object.fromEntries(new FormData(ev.target));
+  auth = btoa(String.fromCharCode(...new TextEncoder().encode(user + ":" + password)));
+  try { await whoAmI(); await go("inicio"); say("Sesión iniciada."); }
+  catch (e) { auth = null; await whoAmI(); drawNav(); say(e.message, true); }
+};
+$("#logout").onclick = async () => { auth = null; $("#login").reset(); await whoAmI(); await go("inicio"); };
+
+const curtain = $("#curtain");
+let entered = false;
+try { entered = sessionStorage.getItem("entered") === "1"; } catch {}
+if (entered) curtain.hidden = true; else $("#enter").focus();
+$("#enter").onclick = () => {
+  curtain.classList.add("open");
+  setTimeout(() => curtain.hidden = true, 2100);
+  try { sessionStorage.setItem("entered", "1"); } catch {}
+};
+$("#music").onclick = () => {
+  const audio = $("#audio"), button = $("#music");
+  const play = audio.paused;
+  if (play) audio.play().catch(() => say("No se pudo reproducir la música.", true)); else audio.pause();
+  button.textContent = play ? "Quitar música" : "Poner música";
+  button.setAttribute("aria-pressed", play);
+};
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) $("#ticker").stop?.();
+
+let visits = 1337;
+try { visits = Number(localStorage.getItem("visits") || 1336) + 1; localStorage.setItem("visits", visits); } catch {}
+$("#counter").innerHTML = [...String(visits).padStart(6, "0")].map(n => `<img src="${img(`d${n}.gif`)}" alt="${n}" width="17" height="26">`).join("");
+
+(async () => {
+  drawNav();
+  try {
+    await whoAmI();
+    await refreshTop();
+    await go("inicio");
+  } catch (e) { say(e.message, true); }
+})();
+</script>
+</body>
+</html>
